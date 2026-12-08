@@ -86,7 +86,8 @@ env.bak/
 # Environments
 external/reference/
 external/weights/
-field/
+field/*
+!field/README.md
 # Flask stuff:
 #   For a library or package, you might want to ignore these files since the code is
 # 항만/대피 합성 영상 작업물 (인라인 주석 금지 — gitignore는 줄 끝 주석 미지원)
@@ -249,7 +250,8 @@ results/demo/screencast/
 external/YOLOX/build/
 
 # CJ제일제당센터 CAD(A-101 층별 추출): git엔 텍스트(README·스크립트)만.
-# 산출 dxf·png·130MB 변환본 등 대용량은 전부 HF(backseollgi/MCMOT/cad/cj_cad/**).
+# 산출 dxf·png 는 HF(backseollgi/MCMOT/cad/cj_cad/**). 130MB 변환본(_converted/)은 HF 에도
+# 올리지 않는다 — cad/A-101_*.dwg 에서 tools/cad_convert.py 로 다시 만든다.
 cad/cj_cad/*
 !cad/cj_cad/README.md
 !cad/cj_cad/*.py

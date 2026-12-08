@@ -121,8 +121,10 @@ field/encoded/1F/*.mp4 · 16F/*.mp4          현장 RTSP 송출본  (MCMOT, 토�
 > `:8900` 편집기에 올려 **구역·출구·경로를 새로 캘리브**해야 운영 투입된다.
 >
 > 운영 재현만 할 거면 **완성된 맵 이미지가 git 에 있어 지장 없다**
-> (`data/seed_versions/v*/map_floor3.png`, 7단계 `restore` 로 복원). 대용량(dxf·png·변환본)은
+> (`data/seed_versions/v*/map_floor3.png`, 7단계 `restore` 로 복원). 추출 결과(dxf·png)는
 > HF `backseollgi/MCMOT/cad/cj_cad/**` → `bash tools/fetch_assets.sh --cad` 로 받는다.
+> 130MB 변환 중간본(`cad/cj_cad/_converted/`)은 HF 에도 없다 — 재추출할 때만 필요하며
+> `cad/A-101_*.dwg` 에서 `tools/cad_convert.py dwg2dxf` 로 다시 만든다(`cad/cj_cad/README.md`).
 
 ### 리허설 패키지 영상 (ADR 09)
 ```bash
