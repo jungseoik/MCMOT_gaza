@@ -57,3 +57,19 @@ media/vsource/
 > 비식별 사본은 `tools/deid/deid_video.py` 로 다시 만든다.
 
 상세는 각 폴더의 `README.md` 참조.
+
+## 라벨링·벤치마크용 별도 묶음 — HF dataset `PIA-SPACE/MCMOT_REID_dataset`
+
+위 패키지 3개에서 **실촬영 영상과 정답만** 추려 이 레포 없이 단독으로 받아 쓰게 만든 묶음이다(2026-12-08 업로드, 비공개, `HF_TOKEN_PIA`).
+ReID(층 비상구 ↔ 1층 출구에서 같은 사람 찾기)·MCMOT 라벨링과 벤치마크 구성에 쓴다. 이 레포의 실행(:8900)에는 필요 없다.
+
+| 데이터셋 폴더 | 뽑아 온 패키지 | 내용 |
+|---|---|---|
+| `CJ/` | `cj/drill-1022/` | `scenario_16F.zip`·`scenario_17F.zip`(각 17개 영상, 8.2GB) + 층별 피난 종료 시각·비상구별 인원 정답 |
+| `AIhub/rehearsal_3F/` | `aihub/rehearsal/` | `scenario_01`~`09.zip`(2.9GB) + 출구 통과 측정 결과 |
+| `AIhub/drill_1F3F/` | `aihub/drill-1f3f/` | `scenario_01`~`14.zip`(15.5GB) + `answers.json` |
+
+- 폴더마다 `README.md`(무엇이고 어디까지 라벨링돼 있나) · `ground_truth.json` · `videos_index.csv`(영상 파일 → 층·출구·유효 구간) · `meta/` · `floorplan/` 이 있다.
+- **넣지 않은 것**: 합성본(`combo_01`~`11`, `scenario_10_full`) · CJ `.orig.mp4`(검정 처리 전 원본) · `cj/rehearsal/`(정답 없음).
+- 라벨은 **층 단위 시각·출구 단위 인원까지만** 있다. 사람 단위 ID·박스·트랙은 없다.
+- 정답을 고치면 이 레포의 `answers.json`·`docs/출구-통과-측정결과.md` 가 정본이므로 여기를 먼저 고치고 데이터셋에 다시 올린다.
